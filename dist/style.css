@@ -1,5 +1,4 @@
 @charset "UTF-8";
-/* Importando fontes */
 @import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Jacquard+24+Charted&display=swap");
@@ -87,7 +86,7 @@ h2 {
   animation: float-vertical 3s ease-in-out infinite;
 }
 .asset.fishes {
-  width: 600px;
+  width: min(600px, 60vw);
   top: 12px;
   animation: float-horizontal 3s ease-in-out infinite;
 }
@@ -173,7 +172,7 @@ h2 {
 .img {
   position: absolute;
   top: 38%;
-  left: 95%;
+  left: 85%;
   width: 1000px;
   height: 900px;
   filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.7));
@@ -185,6 +184,7 @@ h2 {
 
 .title {
   width: 50% auto;
+  max-width: 100%;
   text-align: center;
   color: #fff;
   text-shadow: 0 2px 2px #000;
@@ -195,6 +195,9 @@ h2 {
   width: 100%;
 }
 .title--memphis {
+  width: 100%;
+}
+.title--vaporwave {
   width: 100%;
 }
 .title--y2k {
@@ -224,7 +227,7 @@ h2 {
   transform-origin: 50% 100%;
 }
 
-/* frutiger aero*/
+/* frutiger aero */
 #slide1::before {
   background-image: url("https://images4.alphacoders.com/134/1349540.png");
   transform: translateZ(-1px) scale(2);
@@ -282,7 +285,7 @@ h2 {
 
 .glitch {
   position: relative;
-  font-size: 100px;
+  font-size: clamp(2.5rem, 11vw, 100px);
   font-weight: bold;
   color: #ffffff;
   letter-spacing: 3px;
@@ -356,5 +359,117 @@ h2 {
   100% {
     transform: translate(0);
     opacity: 1;
+  }
+}
+/* ============================================================
+   RESPONSIVIDADE
+   Estrategia: o layout de desktop acima permanece intacto.
+   Os blocos abaixo so entram em telas menores, ajustando
+   tamanhos fixos, offsets negativos e composicao por estetica.
+   ============================================================ */
+/* --- Tablets e telas medias --- */
+@media (max-width: 1024px) {
+  .slide {
+    padding: 20vh 8%;
+  }
+  /* Memphis */
+  .img,
+  .img:last-of-type {
+    width: min(75vw, 1000px);
+    height: auto;
+  }
+}
+/* --- Mobile (retrato/paisagem de celular) --- */
+@media (max-width: 768px) {
+  .slide {
+    padding: 14vh 6%;
+  }
+  #title h1 {
+    font-size: clamp(2rem, 13vw, 5rem);
+  }
+  /* Placeholder em fonte de codigo de barras: evita overflow horizontal */
+  .header h2 {
+    font-size: 150%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  /* Memphis */
+  .img,
+  .img:last-of-type {
+    top: 50%;
+    left: 50%;
+    width: 88vw;
+    height: auto;
+    transform: translateZ(0.25px) translate(-50%, -50%) rotate(2deg);
+  }
+  /* Frutiger Aero */
+  .asset.fish {
+    width: 42%;
+  }
+  /* Y2K */
+  .asset.cellphone {
+    width: 26%;
+  }
+  .asset.kirby {
+    width: 22%;
+    left: 12%;
+  }
+  .asset.hk {
+    width: 26%;
+  }
+  .asset.slime {
+    top: -60px;
+    width: 40%;
+  }
+  .asset.gun {
+    width: 36%;
+  }
+  .asset.alert {
+    width: 36%;
+  }
+  /* Vaporwave */
+  .asset.disket {
+    width: min(70vw, 420px);
+  }
+  /* Holosexual */
+  .asset.toilet {
+    left: -10px;
+    bottom: 10px;
+    width: 46%;
+  }
+  .asset.tamagochi {
+    width: 34%;
+  }
+  .asset.star,
+  .asset.star-purple {
+    width: 24%;
+  }
+  .asset.duck {
+    width: 28%;
+  }
+  .asset.gem {
+    width: 22%;
+  }
+}
+/* --- Celulares pequenos --- */
+@media (max-width: 480px) {
+  .slide {
+    padding: 10vh 5%;
+  }
+  .header {
+    font-size: 220%;
+  }
+  .asset.fishes {
+    width: 66vw;
+  }
+}
+/* Acessibilidade: respeita quem pediu menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
